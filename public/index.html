@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172019">
+  <title>نبرد میوهندسانه! | باشگاه شطرنج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="header-piece" aria-hidden="true">♔</div>
+      <div class="brand">
+        <div class="eyebrow">THE GRAND CHESS SOCIETY</div>
+        <h1>نبرد میوهندسانه!</h1>
+        <div class="brand-rule"><span>✦</span></div>
+        <p>باشگاه نبردهای فکری</p>
+      </div>
+      <div class="header-piece" aria-hidden="true">♕</div>
+    </header>
+
+    <main>
+      <section id="lobby" class="panel lobby">
+        <div class="section-heading">
+          <span class="ornament">✧</span>
+          <div><p class="eyebrow">ENTER THE ARENA</p><h2>ورود به میدان نبرد</h2></div>
+          <span class="ornament">✧</span>
+        </div>
+        <label for="playerName">نام بازیکن</label>
+        <input id="playerName" maxlength="20" placeholder="نام خود را وارد کنید" autocomplete="nickname">
+        <div class="lobby-actions">
+          <button id="createBtn" class="button button-gold">ساخت اتاق جدید</button>
+          <div class="join-row">
+            <input id="roomCode" maxlength="6" placeholder="کد اتاق" aria-label="کد اتاق">
+            <button id="joinBtn" class="button button-outline">ورود به اتاق</button>
+          </div>
+        </div>
+        <p id="lobbyMessage" class="message" role="status">برای شروع، اتاق بسازید یا با کد دعوت وارد شوید.</p>
+      </section>
+
+      <section id="game" class="game-layout hidden">
+        <div class="main-column">
+          <div class="panel game-panel">
+            <div class="game-topline">
+              <div><p class="eyebrow">LIVE MATCH</p><h2>میز شطرنج</h2></div>
+              <div class="room-chip">اتاق <strong id="roomLabel">------</strong></div>
+            </div>
+            <div class="player-bar">
+              <div class="player-avatar dark-avatar">♚</div>
+              <div class="player-info"><strong id="blackName">بازیکن سیاه</strong><small>مهره‌های سیاه</small></div>
+              <span class="turn-indicator" id="blackTurn"></span>
+            </div>
+            <div class="board-frame">
+              <div id="board" class="board" aria-label="صفحه شطرنج"></div>
+            </div>
+            <div class="player-bar bottom-player">
+              <div class="player-avatar light-avatar">♔</div>
+              <div class="player-info"><strong id="whiteName">بازیکن سفید</strong><small>مهره‌های سفید</small></div>
+              <span class="turn-indicator" id="whiteTurn"></span>
+            </div>
+            <div id="gameMessage" class="game-message">در انتظار پیوستن بازیکن دوم...</div>
+            <div class="game-actions">
+              <button id="copyInvite" class="button button-outline">کپی لینک دعوت</button>
+              <button id="newGame" class="button button-gold">شروع بازی تازه</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel stats-panel">
+            <p class="eyebrow">MATCH RECORD</p><h3>کارنامه نبرد</h3>
+            <div class="stats-grid">
+              <div class="stat"><strong id="whiteWins">۰</strong><span>برد سفید</span></div>
+              <div class="stat"><strong id="draws">۰</strong><span>مساوی</span></div>
+              <div class="stat"><strong id="blackWins">۰</strong><span>برد سیاه</span></div>
+            </div>
+            <p class="subtle">آمار مربوط به همین اتاق و تا پایان نشست فعلی است.</p>
+          </section>
+          <section class="panel history-panel">
+            <p class="eyebrow">THE CHRONICLE</p><h3>دفتر حرکات</h3>
+            <ol id="moveHistory" class="move-history"><li class="empty-history">هنوز حرکتی ثبت نشده است.</li></ol>
+          </section>
+          <section class="panel rules-panel">
+            <p class="eyebrow">HOUSE RULES</p><h3>قواعد میدان</h3>
+            <ul><li>بازیکن سازنده اتاق، سفید است.</li><li>بازیکن دوم با کد یا لینک دعوت وارد می‌شود.</li><li>نوبت‌ها و حرکت‌ها برای هر دو نفر همگام می‌شوند.</li><li>برای ارتقای پیاده، وزیر انتخاب می‌شود.</li></ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <footer><span>✦</span> DARK ACADEMIA CHESS CLUB <span>✦</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
